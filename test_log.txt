@@ -19,3 +19,22 @@ Dec 12 18:04:18 JugarOs kernel: JugarOS - Group 7 - Roll Nos: 242816, 242789, 24
 [6] g7_procinfo(NULL) [expect -1 / EFAULT] -> ret=-1 errno=14 (Bad address)
 [7] g7_info(NULL) [expect -1 / EFAULT] -> ret=-1 errno=14 (Bad address)
 [8] g7_procinfo_pid(1, NULL) [expect -1 / EFAULT] -> ret=-1 errno=14 (Bad address)
+
+=== Part 4: Character Device Driver Tests ===
+Kernel: 6.12.121-G7-jugaros
+Device: /dev/group7
+Driver: group_dev.ko
+
+[TEST 1] Device opened successfully.
+[TEST 2] Wrote 14 bytes.
+[TEST 3] Read: Hello JugarOS!
+[TEST 4] ioctl cleared 15 bytes.
+[TEST 5] Two concurrent writer processes started.
+[TEST 6] Both writer processes completed.
+
+Concurrent writer output:
+- Process 1: 10 messages retrieved.
+- Process 2: 10 messages retrieved.
+- Total: 20 messages retrieved successfully.
+
+Final result: ALL SIX TESTS PASSED.

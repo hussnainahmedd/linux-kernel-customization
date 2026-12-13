@@ -90,3 +90,40 @@
 - **VM setup & troubleshooting:** Used AI assistance to configure `E:\JugarOS-VM\JugarOS.vmx` (adjusting `virtualHW.version = "20"` for VMware 17.0.0), set up NAT port forwarding for SSH (`127.0.0.1:2222`), and monitor disk space so `E:` stayed well above 12 GB.
 - **Kernel configuration & build:** Used AI assistance to automate `make localmodconfig`, disable debug symbols (`CONFIG_DEBUG_INFO_NONE=y`) and signing keys, and capture real build/boot logs.
 - **Code & testing:** Used AI assistance to draft `kernel/g7_syscalls.c`, wire `syscall_64.tbl`/`syscalls.h`/`kernel/Makefile`, write `g7_test.c`, and generate `part1.patch` and documentation (`BUILDLOG.md`, `README.md`). All code was compiled, booted, and verified live on `6.12.121-G7-jugaros`, and is understood for viva defense.
+
+## Kernel Source Download
+- Source: Linux 6.12.121
+- Official source: kernel.org
+- Archive: linux-6.12.121.tar.xz
+- Downloaded size: 149187860 bytes
+- Archive format: XZ
+- Download completed: 13 December 2026
+- Extraction location: ~/kernel-src/linux-6.12.121
+
+## Stage 7 — Part 4: Device Driver and I/O
+
+### Implementation
+- Created a Linux character device driver: `part4/group_dev.c`.
+- Registered the device as `/dev/group7`.
+- Implemented read and write operations.
+- Implemented `GROUP7_IOCTL_CLEAR` to clear the device buffer.
+- Added mutex synchronization for shared buffer access.
+- Added a wait queue for blocking reads.
+- Added non-blocking read support.
+- Created a user-space test program: `part4/devtest.c`.
+
+### Build and Verification
+- Kernel: `6.12.121-G7-jugaros`
+- Kernel module: `group_dev.ko`
+- Device node: `/dev/group7`
+- User-space test: `devtest`
+
+### Actual Test Results
+- Device opened successfully.
+- 14 bytes written and read back correctly.
+- IOCTL successfully cleared 15 bytes.
+- Two concurrent writer processes completed.
+- All 20 messages were retrieved successfully.
+- All six tests passed.
+
+Detailed results are recorded in `test_log.txt`.
