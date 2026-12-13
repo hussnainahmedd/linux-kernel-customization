@@ -1,0 +1,10 @@
+--- a/include/linux/sched/rt.h	2026-12-06 05:07:50.000000000 +0500
++++ b/include/linux/sched/rt.h	2026-12-13 22:50:37.603773514 +0500
+@@ -81,6 +81,6 @@
+  * default timeslice is 100 msecs (used only for SCHED_RR tasks).
+  * Timeslices get refilled after they expire.
+  */
+-#define RR_TIMESLICE		(100 * HZ / 1000)
++#define RR_TIMESLICE		(200 * HZ / 1000)
+ 
+ #endif /* _LINUX_SCHED_RT_H */

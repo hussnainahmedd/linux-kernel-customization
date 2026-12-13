@@ -1,0 +1,53 @@
+=== uname -r ===
+6.12.121-G7-jugaros
+=== BEFORE (100ms) ===
+=== JugarOS Group 7 Scheduler Test (schedtest) ===
+Current SCHED_RR time slice: 100.00 ms
+
+--- Part A: SCHED_OTHER with Different Nice Values (CPU 0, 3s) ---
+CONFIG         PID      CPU_SEC    SHARE(%)   VOL_CSW    INVOL_CSW 
+nice=0         45918    2.088      69.59      0          324       
+nice=5         45919    0.686      22.86      1          232       
+nice=10        45920    0.227      7.55       1          79        
+
+--- Part B: SCHED_RR with Different Priorities (CPU 0, 3s) ---
+CONFIG         PID      CPU_SEC    SHARE(%)   VOL_CSW    INVOL_CSW 
+RR prio=20     45921    1.716      42.39      1          12        
+RR prio=20     45922    1.770      43.72      1          21        
+RR prio=10     45923    0.562      13.89      1          1         
+=== AFTER (200ms) ===
+=== JugarOS Group 7 Scheduler Test (schedtest) ===
+Current SCHED_RR time slice: 200.00 ms
+
+--- Part A: SCHED_OTHER with Different Nice Values (CPU 0, 3s) ---
+CONFIG         PID      CPU_SEC    SHARE(%)   VOL_CSW    INVOL_CSW 
+nice=0         4294     2.088      69.56      1          324       
+nice=5         4295     0.687      22.87      1          234       
+nice=10        4296     0.227      7.57       1          80        
+
+--- Part B: SCHED_RR with Different Priorities (CPU 0, 3s) ---
+CONFIG         PID      CPU_SEC    SHARE(%)   VOL_CSW    INVOL_CSW 
+RR prio=20     4297     0.950      22.91      1          2         
+RR prio=20     4298     0.509      12.27      1          1         
+RR prio=10     4299     2.688      64.82      1          1         
+=== /proc/schedinfo_g7 (head -n 20) ===
+JugarOS Group 7 - /proc/schedinfo_g7 (filter_policy=-1, nice=[-20..19])
+PID     NAME             NICE  POLICY          NVCSW      NIVCSW     TOTAL_CSW 
+-------------------------------------------------------------------------------
+1       systemd          0     SCHED_OTHER     4303       1085       5388      
+2       kthreadd         0     SCHED_OTHER     120        3          123       
+3       pool_workqueue_  0     SCHED_OTHER     3          0          3         
+4       kworker/R-kvfre  -20   SCHED_OTHER     2          0          2         
+5       kworker/R-rcu_g  -20   SCHED_OTHER     2          0          2         
+6       kworker/R-sync_  -20   SCHED_OTHER     2          0          2         
+7       kworker/R-slub_  -20   SCHED_OTHER     2          0          2         
+8       kworker/R-netns  -20   SCHED_OTHER     2          0          2         
+9       kworker/R-quota  -20   SCHED_OTHER     2          0          2         
+10      kworker/0:0      0     SCHED_OTHER     475        15         490       
+11      kworker/0:0H     -20   SCHED_OTHER     4          0          4         
+12      kworker/0:1      0     SCHED_OTHER     126        5          131       
+13      kworker/u16:0    0     SCHED_OTHER     532        238        770       
+14      kworker/R-mm_pe  -20   SCHED_OTHER     2          0          2         
+15      rcu_tasks_kthre  0     SCHED_OTHER     2          0          2         
+16      rcu_tasks_rude_  0     SCHED_OTHER     2          0          2         
+17      rcu_tasks_trace  0     SCHED_OTHER     2          0          2         
