@@ -75,3 +75,67 @@ One MiB is 1,048,576 bytes. The monitor warns when sampled RSS is strictly above
 The [acceptance matrix](ACCEPTANCE.md) records **34 passed, 0 failed and 0 pending**. This is the internal project verification result. The instructor assigns the course grade separately.
 
 The runtime evidence covers both VMA caps, the 40 MiB threshold setting, twelve rejected insertions, repeated teardown and restoration of defaults. Exact RSS equality and the cooldown episode reset were verified with deterministic inputs. Natural numeric PID reuse was unobserved. The process-exit test observed concurrent reads and monitoring without tracing the exact internal worker sample. Kernel diagnostic findings apply to the captured test windows.
+
+## Visual Evidence
+
+These screenshots document the installation and successful boot of the custom JugarOS kernel and the live demonstration of Group 7's memory monitoring module. They supplement the [formal acceptance evidence](ACCEPTANCE.md). The full set of 34 criteria also relies on the verification methods recorded in that matrix.
+
+### 01 — Custom JugarOS Kernel in GRUB
+
+![Custom JugarOS kernel in GRUB](screenshots/01_jugaros_grub_selection.png)
+
+GRUB lists the custom `6.12.121-G7-jugaros` kernel alongside the original Ubuntu fallback kernel.
+
+### 02 — Successful Custom Kernel Boot
+
+![Successful JugarOS kernel boot](screenshots/02_jugaros_successful_boot.png)
+
+The output of `uname -r` confirms that the running kernel is `6.12.121-G7-jugaros`.
+
+### 03 — Loaded Memory Monitoring Module
+
+![Loaded memstat kernel module](screenshots/03_memstat_module_loaded.png)
+
+The loaded `memstat` kernel module exposes its monitoring interface at `/proc/memstat_g7`.
+
+### 04 — System RAM Statistics
+
+![System RAM statistics](screenshots/04_system_ram_statistics.png)
+
+The proc report shows system-wide total and free RAM and an estimate of available memory.
+
+### 05 — Selected Process Memory Statistics
+
+![Selected process memory statistics](screenshots/05_selected_process_memory_statistics.png)
+
+Writing a PID selects the process. The report shows virtual memory, resident memory, minor and major page faults, and the full VMA count.
+
+### 06 — Five Memory Allocation Stages
+
+![Five memtest allocation stages](screenshots/06_memtest_five_allocation_stages.png)
+
+`memtest` grows the cumulative payload to 10, 20, 40, 80 and 100 MiB, touching pages as it allocates them.
+
+### 07 — Kernel RSS Threshold Warning
+
+![Kernel RSS threshold warning](screenshots/07_kernel_rss_threshold_warning.png)
+
+The worker warns when sampled process RSS strictly exceeds the configured 80 MiB threshold. Payload size measures the test allocations. Process RSS also includes other resident pages, such as those used by the executable, libraries and stack.
+
+### 08 — VMA Address Ranges and Permissions
+
+![VMA address ranges and permissions](screenshots/08_vma_address_ranges_permissions.png)
+
+The optional VMA detail shows hexadecimal start and exclusive end addresses, read/write/execute permissions, and whether each mapping is private or shared.
+
+### 09 — Configurable Module Parameters
+
+![Configurable module parameters](screenshots/09_configurable_module_parameters.png)
+
+The load-time parameters are `threshold_mib` (default 80), `interval_ms` (default 1000) and `max_vmas` (default 128). They are read-only once the module is loaded.
+
+### 10 — Process Exit and Memory Cleanup
+
+![Process exit and memory cleanup](screenshots/10_process_exit_and_memory_cleanup.png)
+
+On normal exit, `memtest` releases its allocations. The monitor reports the selected process as unavailable and continues to show system RAM statistics.
