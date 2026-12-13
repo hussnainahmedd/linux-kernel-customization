@@ -1,0 +1,13 @@
+/.*.cmd
+/.*.o
+/*.o
+/*.ko
+/*.mod
+/*.mod.c
+/Module.symvers
+/modules.order
+/.tmp_versions/
+/memtest
+/__pycache__/
+/*.pyc
+/*.pyo
